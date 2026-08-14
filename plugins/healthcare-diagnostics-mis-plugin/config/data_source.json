@@ -1,0 +1,35 @@
+{
+  "kind": "postgres",
+  "connection": {
+    "duckdb_attach_sql": [
+      "INSTALL postgres; LOAD postgres;",
+      "ATTACH '${FORGE_SOURCE_DB_URL}' AS srcdb (TYPE POSTGRES, READ_ONLY)"
+    ],
+    "read_only": true
+  },
+  "tables": [
+    {
+      "name": "sample_bookings_mis",
+      "physical_ref": "srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\"",
+      "columns": [
+        "booking_id",
+        "customer_id",
+        "customer_name",
+        "phone",
+        "city",
+        "package_name",
+        "package_category",
+        "lab_partner",
+        "booking_date",
+        "report_delivery_date",
+        "amount_inr",
+        "payment_status",
+        "is_repeat_customer",
+        "household_id",
+        "age",
+        "gender",
+        "status"
+      ]
+    }
+  ]
+}

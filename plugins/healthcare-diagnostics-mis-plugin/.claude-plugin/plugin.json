@@ -1,0 +1,15 @@
+{
+  "name": "healthcare-diagnostics-mis-plugin",
+  "displayName": "Healthcare MIS / Diagnostics Booking Pack Analyst",
+  "version": "0.1.0",
+  "description": "Industry context for diagnostic lab booking MIS data \u2014 bookings, customers, households, lab partners, and health packages.",
+  "author": {
+    "name": "MIS Plugin Forge"
+  },
+  "keywords": [
+    "healthcare-diagnostics",
+    "mis-plugin-forge"
+  ],
+  "defaultEnabled": true,
+  "userConfig": {}
+}

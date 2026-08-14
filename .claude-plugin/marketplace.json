@@ -1,0 +1,17 @@
+{
+  "name": "healthcare-diagnostics-mis-plugin",
+  "owner": {
+    "name": "karthik-depasolutions"
+  },
+  "description": "Industry context for diagnostic lab booking MIS data \u2014 bookings, customers, households, lab partners, and health packages.",
+  "plugins": [
+    {
+      "name": "healthcare-diagnostics-mis-plugin",
+      "source": "./plugins/healthcare-diagnostics-mis-plugin",
+      "description": "Industry context for diagnostic lab booking MIS data \u2014 bookings, customers, households, lab partners, and health packages.",
+      "category": "mis-analytics",
+      "tags": [],
+      "strict": true
+    }
+  ]
+}

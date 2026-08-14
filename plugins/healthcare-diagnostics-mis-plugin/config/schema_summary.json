@@ -1,0 +1,27 @@
+{
+  "pack_slug": "healthcare-diagnostics",
+  "tables": [
+    {
+      "name": "sample_bookings_mis",
+      "columns": [
+        "booking_id",
+        "customer_id",
+        "customer_name",
+        "phone",
+        "city",
+        "package_name",
+        "package_category",
+        "lab_partner",
+        "booking_date",
+        "report_delivery_date",
+        "amount_inr",
+        "payment_status",
+        "is_repeat_customer",
+        "household_id",
+        "age",
+        "gender",
+        "status"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "pack_slug": "healthcare-diagnostics",
+  "data_source_id": "ac931e5e162c5809",
+  "tables": [
+    {
+      "alias": "fact",
+      "physical": "srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\"",
+      "grain": "sample_bookings_mis"
+    }
+  ],
+  "columns": [
+    {
+      "role": "revenue_amount",
+      "table_alias": "fact",
+      "physical": "amount_inr",
+      "confidence": 0.5233,
+      "evidence": "core-token overlap 0.00 for role 'revenue_amount'; column role currency matches expected type",
+      "source": "deterministic"
+    },
+    {
+      "role": "transaction_status",
+      "table_alias": "fact",
+      "physical": "status",
+      "confidence": 0.56,
+      "evidence": "core-token overlap 0.00 for role 'transaction_status'; column role categorical matches expected type",
+      "source": "deterministic"
+    },
+    {
+      "role": "transaction_date",
+      "table_alias": "fact",
+      "physical": "booking_date",
+      "confidence": 0.5233,
+      "evidence": "core-token overlap 0.00 for role 'transaction_date'; column role date matches expected type",
+      "source": "deterministic"
+    },
+    {
+      "role": "repeat_flag",
+      "table_alias": "fact",
+      "physical": "is_repeat_customer",
+      "confidence": 0.615,
+      "evidence": "core-token overlap 0.33 for role 'repeat_flag'; column role boolean_flag matches expected type",
+      "source": "deterministic"
+    },
+    {
+      "role": "customer_ref",
+      "table_alias": "fact",
+      "physical": "customer_id",
+      "confidence": 0.8533,
+      "evidence": "core-token overlap 1.00 for role 'customer_ref'; column role identifier matches expected type",
+      "source": "deterministic"
+    },
+    {
+      "role": "booking_ref",
+      "table_alias": "fact",
+      "physical": "booking_id",
+      "confidence": 0.8533,
+      "evidence": "core-token overlap 1.00 for role 'booking_ref'; column role identifier matches expected type",
+      "source": "deterministic"
+    },
+    {
+      "role": "location",
+      "table_alias": "fact",
+      "physical": "city",
+      "confidence": 0.45,
+      "evidence": "core-token overlap 0.00 for role 'location'; column role geographic matches expected type",
+      "source": "deterministic"
+    },
+    {
+      "role": "partner_name",
+      "table_alias": "fact",
+      "physical": "lab_partner",
+      "confidence": 1.0,
+      "evidence": "pack hint match for role 'partner_name'; column role categorical matches expected type",
+      "source": "deterministic"
+    },
+    {
+      "role": "product_name",
+      "table_alias": "fact",
+      "physical": "package_name",
+      "confidence": 1.0,
+      "evidence": "pack hint match for role 'product_name'; column role categorical matches expected type",
+      "source": "deterministic"
+    }
+  ],
+  "value_sets": [
+    {
+      "name": "completed_values",
+      "values": [
+        "Completed"
+      ],
+      "source": "deterministic"
+    },
+    {
+      "name": "repeat_values",
+      "values": [
+        "True"
+      ],
+      "source": "deterministic"
+    },
+    {
+      "name": "cancelled_values",
+      "values": [
+        "Cancelled"
+      ],
+      "source": "deterministic"
+    }
+  ],
+  "allowed_tables": [
+    "srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\""
+  ],
+  "denied_columns": [
+    "customer_name",
+    "phone"
+  ],
+  "unresolved_roles": []
+}

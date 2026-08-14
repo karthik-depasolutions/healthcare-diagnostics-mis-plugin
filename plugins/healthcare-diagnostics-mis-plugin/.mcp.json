@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "mis-mcp-runtime": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp_server/run_server.py"
+      ],
+      "env": {
+        "MIS_MCP_CONFIG_DIR": "${CLAUDE_PLUGIN_ROOT}/config",
+        "MIS_MCP_DATA_DIR": "${CLAUDE_PLUGIN_ROOT}/data"
+      }
+    }
+  }
+}

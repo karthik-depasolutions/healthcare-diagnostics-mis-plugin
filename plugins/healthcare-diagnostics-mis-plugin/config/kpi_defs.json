@@ -1,0 +1,114 @@
+{
+  "pack_slug": "healthcare-diagnostics",
+  "generated_at": "2026-08-14T04:28:28.516233+00:00",
+  "kpis": [
+    {
+      "id": "bookings_by_location",
+      "label": "Bookings by Location",
+      "description": "Booking count and revenue grouped by location.",
+      "unit": "mixed",
+      "sql": "SELECT \"city\" AS location, COUNT(*) AS booking_count, SUM(\"amount_inr\") AS revenue FROM srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\" GROUP BY \"city\" ORDER BY revenue DESC",
+      "assertions": [],
+      "result_columns": [
+        "location",
+        "booking_count",
+        "revenue"
+      ],
+      "source_kpi_id": "bookings_by_location"
+    },
+    {
+      "id": "cancellation_rate",
+      "label": "Cancellation Rate",
+      "description": "Percentage of bookings that were cancelled.",
+      "unit": "percent",
+      "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN \"status\" IN ('Cancelled') THEN 1 ELSE 0 END) / COUNT(*), 2) AS cancellation_percent, SUM(CASE WHEN \"status\" IN ('Cancelled') THEN 1 ELSE 0 END) AS cancelled_bookings, COUNT(*) AS total_bookings FROM srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\"",
+      "assertions": [
+        "cancellation_percent >= 0",
+        "cancellation_percent <= 100"
+      ],
+      "result_columns": [
+        "cancellation_percent",
+        "cancelled_bookings",
+        "total_bookings"
+      ],
+      "source_kpi_id": "cancellation_rate"
+    },
+    {
+      "id": "monthly_revenue_trend",
+      "label": "Monthly Revenue Trend",
+      "description": "Revenue and booking count from completed bookings, grouped by month.",
+      "unit": "currency",
+      "sql": "SELECT STRFTIME(CAST(\"booking_date\" AS TIMESTAMP), '%Y-%m') AS month, SUM(\"amount_inr\") AS revenue, COUNT(*) AS booking_count FROM srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\" WHERE \"status\" IN ('Completed') GROUP BY month ORDER BY month",
+      "assertions": [],
+      "result_columns": [
+        "month",
+        "revenue",
+        "booking_count"
+      ],
+      "source_kpi_id": "monthly_revenue_trend"
+    },
+    {
+      "id": "number_of_repeat_customers",
+      "label": "Number of Repeat Customers",
+      "description": "Count of distinct customers with at least one repeat booking.",
+      "unit": "count",
+      "sql": "SELECT COUNT(DISTINCT \"customer_id\") AS repeat_customers FROM srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\" WHERE \"is_repeat_customer\" IN ('True')",
+      "assertions": [
+        "repeat_customers >= 0"
+      ],
+      "result_columns": [
+        "repeat_customers"
+      ],
+      "source_kpi_id": "number_of_repeat_customers"
+    },
+    {
+      "id": "repeat_customer_rate",
+      "label": "Repeat Customer Rate",
+      "description": "Percentage of bookings made by a returning customer.",
+      "unit": "percent",
+      "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN \"is_repeat_customer\" IN ('True') THEN 1 ELSE 0 END) / COUNT(*), 2) AS repeat_percent, SUM(CASE WHEN \"is_repeat_customer\" IN ('True') THEN 1 ELSE 0 END) AS repeat_bookings, COUNT(*) AS total_bookings FROM srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\"",
+      "assertions": [
+        "repeat_percent >= 0",
+        "repeat_percent <= 100"
+      ],
+      "result_columns": [
+        "repeat_percent",
+        "repeat_bookings",
+        "total_bookings"
+      ],
+      "source_kpi_id": "repeat_customer_rate"
+    },
+    {
+      "id": "revenue_by_partner_and_product",
+      "label": "Revenue by Partner and Product",
+      "description": "Revenue and booking count from completed bookings, broken down by partner and product.",
+      "unit": "currency",
+      "sql": "SELECT \"lab_partner\" AS partner, \"package_name\" AS product, SUM(\"amount_inr\") AS revenue, COUNT(*) AS booking_count FROM srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\" WHERE \"status\" IN ('Completed') GROUP BY \"lab_partner\", \"package_name\" ORDER BY revenue DESC",
+      "assertions": [],
+      "result_columns": [
+        "partner",
+        "product",
+        "revenue",
+        "booking_count"
+      ],
+      "source_kpi_id": "revenue_by_partner_and_product"
+    },
+    {
+      "id": "total_revenue",
+      "label": "Total Revenue",
+      "description": "Total revenue from completed bookings.",
+      "unit": "currency",
+      "sql": "SELECT SUM(\"amount_inr\") AS total_revenue, COUNT(*) AS completed_bookings FROM srcdb.\"client_sample_bookings_mis_dfcafbfc1cfb\".\"sample_bookings_mis\" WHERE \"status\" IN ('Completed')",
+      "assertions": [
+        "total_revenue >= 0",
+        "completed_bookings >= 0"
+      ],
+      "result_columns": [
+        "total_revenue",
+        "completed_bookings"
+      ],
+      "source_kpi_id": "total_revenue"
+    }
+  ],
+  "skipped": []
+}
